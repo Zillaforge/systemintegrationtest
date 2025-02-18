@@ -1,0 +1,8 @@
+測試主旨,"{{ .Title }}"
+開始時間,"{{ .StartTime }}"
+結束時間,"{{ .EndTime }}"
+,,,
+測試項目,執行時間,結果,錯誤原因
+{{ range $sit := .Sits -}}
+"{{ $sit.Item }}","{{ $sit.Duration }}","{{ $sit.Result }}","{{ $sit.Error }}"
+{{ end -}}

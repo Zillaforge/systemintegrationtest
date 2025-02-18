@@ -1,0 +1,9 @@
+.vscode
+.DS_Store
+deploy.sh
+ansible/files/*.rpm
+bin/plugins/
+data/
+log/
+tests/bin/*
+tmp/

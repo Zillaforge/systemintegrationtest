@@ -1,0 +1,95 @@
+version: 0.0.1
+kind: SystemIntegrationTest
+dev_mode: true
+report:
+  template_path: "templates/report"
+  temp_file_path: "tmp/"
+tasks:
+  enable: false
+  schedule_time: "0 0 0 * * * *"
+resource:
+  iam:
+    host: https://api.trusted-cloud.nchc.org.stg # staging
+    # host: https://api.trusted-cloud.nchc.org.tw  # production
+    # host: http://iam-server:8084 # local
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549" # staging
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8 # staging
+  vps:
+    # This is a staging exmaple config
+    debug: true
+    apigw: "http://api.trusted-cloud.nchc.org.stg"
+    project: "276030a5-20ed-44e4-bc26-851a064f87ac" # sit-hw
+    user: "sit-hw-member@sit.hw"
+    userpwd: "password"
+    flv_id: "3fe78aca-3ac7-4051-a1f0-5baf3d20443f"
+    img_id: "e4fbf667-8142-4ee4-a71d-132deae05946" # should be public, linux is better
+    vol_type: "SSD"
+  cks:
+    # This is a production example config
+    host: https://api.trusted-cloud.nchc.org.tw
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJiYjIxNjdkNi1iOGQ2LTQ5MGItYTYyNC1lNDNlMjcyZWUyODIiLCJqdGkiOiJhMzQwZWIwNi0yNmM2LTRiNzUtYTFiNy0yN2Y1YjM0ZDIxMTciLCJpYXQiOjE3MzkzNDc0MzgsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3MzkzNDc0Mzh9.Zr_BVZ0MHmGjljxCFVmidgwlKq9FLpE4S7xohkZTOWs
+    x_availability_district: tw-tc-ad1
+    project_id: 03e33250-7388-45dc-bb78-6b9a068be240  # sit-project
+    openstack:
+      security_group_ids: ["f92806d8-75fe-4f1a-81d7-e25149a18af2"]
+      worker_flavor_id: "cb11b3e3-73b2-42ec-94d8-b1a919b66117"
+  dss:
+    # provider: "meteringService" # IService(old version)
+    # hierarchy: "folder"
+    public_host: https://storage.trusted-cloud.nchc.org.stg
+    private_host: https://storage.trusted-cloud.nchc.org.stg
+    # These configs work in either staging or production environment
+    # public_host: http://data-storage-service-public-service.public-system:8080
+    # private_host: http://data-storage-service-private-service.private-system:8080
+    region: default
+    # sit-member@trusted-cloud.nchc.org.tw / password3edc
+    access: "HQXB5PUJU4W8CSOFPIUWOSGU"
+    secret: "w6C5U7G9FrcCFBePzgkIq739uJ3nUiOr7Du7Ggwk"
+  des:
+    public_host: https://exchange.trusted-cloud.nchc.org.stg
+    private_host: https://exchange.trusted-cloud.nchc.org.stg
+    # These configs work in either staging or production environment
+    # public_host: http://data-exchange-service-cs-rw-service.public-system:8080
+    # private_host: http://data-exchange-service-cs-ro-service.private-system:8080
+    regoin: default
+    access: "HQXB5PUJU4W8CSOFPIUWOSGU"
+    secret: "w6C5U7G9FrcCFBePzgkIq739uJ3nUiOr7Du7Ggwk"
+  drs:
+    host: https://release.trusted-cloud.nchc.org.stg
+    # This config works in staging & production enviroment
+    # host: http://data-release-service-cs-rw-service.private-system:8080
+    region: default
+    access: "HQXB5PUJU4W8CSOFPIUWOSGU"
+    secret: "w6C5U7G9FrcCFBePzgkIq739uJ3nUiOr7Du7Ggwk"
+  crm:
+    # All APIs can go gateway through the following host
+    # host: http://public-system-kong-service.public-system:8000
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8
+  vrm:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8
+  aps:
+    host: http://api.trusted-cloud.nchc.org.stg
+    admin_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJpYW0gYWRtaW4gYWNjZXNzIHRva2VuIiwiYXVkIjpbIjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJdLCJleHAiOjE3MzkyNjY3NzIsIm5iZiI6MTczOTE4MDM3MiwiaWF0IjoxNzM5MTgwMzcyfQ.0cphG3E6EOvcdoZ7iFz6AF1kOFKv6SzY9HdZ0_Q0sD0
+    x_namespace: public
+  rss:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8
+  mts:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    # This user should have admin permission
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJqdGkiOiJkMmJiZTgzNi1iMTgzLTQwNjItODhhNy0yNWIzMzRmMDU3MjMiLCJpYXQiOjE3MzkyMzc2NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3MzkyMzc2NTR9.nvQsAxNdyZnMiPRAPmHA3GLJsLZwonk-Ax1P_qrPEKE
+  rds:
+    host: http://api.trusted-cloud.nchc.org.stg
+    x_namespace: "public" # public/private
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8
+  ats:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "9ec13550-8f24-4fdf-8aa3-84418e30a549"
+    user_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiI5OGFmMjAwMi1iZWRlLTRmOGMtYmY4ZC0xZGM1NmM4ZmExM2MiLCJqdGkiOiJkNTRlODkzNi1kMDI3LTQ4M2YtYmE2Yi0yZDU0ZTMzYjc2MjAiLCJpYXQiOjE3Mzc1MjQ3NTQsImlzcyI6ImlhbSB1c2VyIHBhYXQgdG9rZW4iLCJuYmYiOjE3Mzc1MjQ3NTR9.2JOvmKtwtb62eVSFbrgltQj5Wqj-QbndHpJB4jfjyu8

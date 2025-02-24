@@ -6,7 +6,7 @@ import (
 )
 
 func init() {
-	mviper.SetDefault("version", "0.0.1", "-", tkCfg.TypeLocal, tkCfg.RegionLocal)
+	mviper.SetDefault("version", "0.0.2", "-", tkCfg.TypeLocal, tkCfg.RegionLocal)
 	mviper.SetDefault("kind", "SystemIntegrationSystem", "-", tkCfg.TypeLocal, tkCfg.RegionLocal)
 	mviper.SetDefault("dev_mode", true, "-", tkCfg.TypeLocal, tkCfg.RegionLocal)
 	mviper.SetDefault("report.template_path", "templates/report", "-", tkCfg.TypeLocal, tkCfg.RegionLocal)

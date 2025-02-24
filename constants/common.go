@@ -8,7 +8,7 @@ const (
 	UpperAbbrName  = "SIT"
 	LowerAbbrName  = "sit"
 
-	Version              = "0.0.1"
+	Version              = "0.0.2"
 	Kind                 = PascalCaseName
 	GlobalConfigFilename = KebabCaseName + ".yaml"
 	GlobalConfigPath     = "/etc/ASUS"

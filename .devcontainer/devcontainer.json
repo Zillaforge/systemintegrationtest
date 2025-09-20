@@ -42,6 +42,24 @@
 	// },
 	// docker args to run the container, connect to KinD network
 	"runArgs": [
-		"--network=docker-compose_pegasus"
-	]
+		"--network=proxy-network"
+	],
+	"mounts": [
+		{
+			"source": "vscocde-golang-devcontainer",
+			"target": "/go",
+			"type": "volume"
+		},
+		// {
+		// 	"source": "pegasus-cloud-eventpublishplugin",
+		// 	"target": "/var/lib/ASUS/EventPublishPlugin",
+		// 	"type": "volume"
+		// },
+		// {
+		// 	"source": "pegasus-cloud-twccmyserviceplugin",
+		// 	"target": "/var/lib/ASUS/TWCCMyServicePlugin",
+		// 	"type": "volume"
+		// }
+	],
+	"initializeCommand": "docker volume create  vscocde-golang-devcontainer"
 }

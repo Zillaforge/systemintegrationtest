@@ -5,7 +5,7 @@ IMAGE_NAME ?= system-integration-test
 WORK_DIR ?= /home/SystemIntegrationTest
 GOVERSION ?= 1.22.4
 OS ?= ubuntu
-ARCH ?= amd64
+ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/rm64/')
 PREVERSION ?= 0.0.2
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
@@ -55,6 +55,7 @@ set-version:
 build-container:
 	@echo "Build Container"
 	@rm -rf build/scratch_image/tmp/*
+	@mkdir -p build/scratch_image/tmp
 	@go build -o build/scratch_image/tmp/$(PROJECT)
 	@sh build/scratch_image/build_scratch_img_env.sh
 

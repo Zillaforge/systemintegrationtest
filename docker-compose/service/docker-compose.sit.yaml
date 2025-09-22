@@ -1,0 +1,46 @@
+services:
+  pegasus-cloud-sitserver:
+    profiles:
+      - ${SIT_DISABLE:-}    
+    image: golang:1.22.4-alpine
+    tty: true
+    container_name: sit-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.100.0
+    working_dir: /home/${SIT_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/sit.yaml:/mnt/sit.yaml
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/SystemIntegrationTest* /SystemIntegrationTest && \
+        /SystemIntegrationTest -c /mnt/sit.yaml sit single  --resource iam --suites Suite000001
+
+
+  pegasus-cloud-sitserver-release:
+    profiles:
+      - ${SIT_RELEASE_DISABLE:-}
+    image: ociscloud/system-integration-test:0.0.2
+    tty: true
+    container_name: sit-server-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.100.1
+    volumes:
+      - ${PWD}/docker-compose/etc/sit.yaml:/mnt/sit.yaml
+    command: ["/SystemIntegrationTest","-c","/mnt/sit.yaml","sit","single","--resource","iam","--suites","Suite000001"]
+    restart: on-failure
+
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+

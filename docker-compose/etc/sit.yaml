@@ -1,0 +1,84 @@
+version: 0.0.2
+kind: SystemIntegrationTest
+dev_mode: true
+report:
+  template_path: "templates/report"
+  temp_file_path: "tmp/"
+tasks:
+  enable: false
+  schedule_time: "0 0 0 * * * *"
+resource:
+  iam:
+    # host: http://kong.140-110-160-177.nip.io # staging
+    host: http://iam-server-release:8084 # local
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f" # staging
+    user_token: eyJhbGci...
+  vps:
+    # This is a staging exmaple config
+    debug: true
+    apigw: "http://api.trusted-cloud.nchc.org.stg"
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f" # sit-hw
+    user: "sit-user@test.com"
+    userpwd: "password"
+    flv_id: "3fe78aca-3ac7-4051-a1f0-00000000000f"
+    img_id: "e4fbf667-8142-4ee4-a71d-000000000006" # should be public, linux is better
+    vol_type: "SSD"
+  cks:
+    # This is a production example config
+    host: https://api.trusted-cloud.nchc.org.tw
+    user_token: eyJhbGc... # 
+    x_availability_district: tw-tc-ad1
+    project_id: 14735dfa-5553-46cc-b4bd-405e711b223f  # sit-project
+    openstack:
+      security_group_ids: ["f92806d8-75fe-4f1a-81d7-00000000000f"]
+      worker_flavor_id: "cb11b3e3-73b2-42ec-94d8-00000000000f"
+  dss:
+    # provider: "meteringService" # IService(old version)
+    # hierarchy: "folder"
+    public_host: https://storage.trusted-cloud.nchc.org.stg
+    private_host: https://storage.trusted-cloud.nchc.org.stg
+    region: default
+    access: "access_secret"
+    secret: "secret"
+  des:
+    public_host: https://exchange.trusted-cloud.nchc.org.stg
+    private_host: https://exchange.trusted-cloud.nchc.org.stg
+    regoin: default
+    access: "access_secret"
+    secret: "secret"
+  drs:
+    host: https://release.trusted-cloud.nchc.org.stg
+    region: default
+    access: "access_secret"
+    secret: "secret"
+  crm:
+    # All APIs can go gateway through the following host
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    user_token: eyJhbGciO
+  vrm:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    user_token: eyJhbGciO
+  aps:
+    host: http://api.trusted-cloud.nchc.org.stg
+    admin_token: eyJhbGciOi
+    x_namespace: public
+  rss:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    user_token: eyJhbGciOi
+  mts:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    # This user should have admin permission
+    user_token: eyJhbGc
+  rds:
+    host: http://api.trusted-cloud.nchc.org.stg
+    x_namespace: "public" # public/private
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    user_token: eyJhbGci
+  ats:
+    host: http://api.trusted-cloud.nchc.org.stg
+    project: "14735dfa-5553-46cc-b4bd-405e711b223f"
+    user_token: eyJhbGci

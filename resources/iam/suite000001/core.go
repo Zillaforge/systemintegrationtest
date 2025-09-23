@@ -4,7 +4,7 @@ import (
 	_ "embed"
 	coreSuite "systemintegrationtest/resources/core"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 //go:embed README.md

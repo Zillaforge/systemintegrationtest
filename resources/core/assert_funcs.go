@@ -16,7 +16,7 @@ import (
 	"github.com/davecgh/go-spew/spew"
 	"github.com/kinbiko/jsonassert"
 	"github.com/pmezard/go-difflib/difflib"
-	"pegasus-cloud.com/aes/toolkits/flatten"
+	"github.com/Zillaforge/toolkits/flatten"
 )
 
 var spewConfig = spew.ConfigState{

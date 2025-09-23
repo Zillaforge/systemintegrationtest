@@ -6,8 +6,8 @@ import (
 	_ "systemintegrationtest/resources/iam/configs"
 
 	"github.com/imroc/req/v3"
-	"pegasus-cloud.com/aes/toolkits/flatten"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/flatten"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func flattenJSON(body []byte) (ft map[string]interface{}, err error) {

@@ -3,6 +3,7 @@ module systemintegrationtest
 go 1.22.4
 
 require (
+	github.com/Zillaforge/toolkits v0.4.5
 	github.com/ajankovic/xdiff v0.0.1
 	github.com/aws/aws-sdk-go v1.55.5
 	github.com/basgys/goxml2json v1.1.0
@@ -13,7 +14,6 @@ require (
 	github.com/spf13/cobra v1.8.1
 	github.com/spf13/viper v1.19.0
 	go.uber.org/zap v1.27.0
-	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 require (

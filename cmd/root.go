@@ -12,7 +12,7 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
-	"pegasus-cloud.com/aes/toolkits/errors"
+	"github.com/Zillaforge/toolkits/errors"
 )
 
 var (

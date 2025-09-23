@@ -6,7 +6,7 @@ import (
 	coreSuite "systemintegrationtest/resources/core"
 	"time"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 //go:embed README.md

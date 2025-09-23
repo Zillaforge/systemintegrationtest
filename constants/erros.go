@@ -1,6 +1,6 @@
 package constants
 
-import "pegasus-cloud.com/aes/toolkits/errors"
+import "github.com/Zillaforge/toolkits/errors"
 
 const (
 	// 0x100: cmd, config, server
